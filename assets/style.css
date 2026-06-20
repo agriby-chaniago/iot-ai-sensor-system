@@ -1,0 +1,157 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+header h1 { font-size: 1.4rem; font-weight: 700; }
+
+.live-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+/* ── Main layout ── */
+main {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ── Sensor cards ── */
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.sensor-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sensor-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #64748b;
+}
+
+.sensor-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    line-height: 1;
+}
+
+/* ── Badges ── */
+.badge {
+    display: inline-block;
+    padding: 0.35em 0.85em;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.badge-aman    { background: #22c55e; color: #fff; }
+.badge-waspada { background: #eab308; color: #fff; }
+.badge-bahaya  { background: #ef4444; color: #fff; }
+.badge-unknown { background: #94a3b8; color: #fff; }
+
+/* ── Timestamp ── */
+#timestamp {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ── Error box ── */
+.error-box {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #991b1b;
+    font-size: 0.9rem;
+}
+
+/* ── Simulate button ── */
+.btn-primary {
+    align-self: flex-start;
+    background: #1e3a5f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-primary:hover:not(:disabled) { background: #2a5280; }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── History table ── */
+h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: -0.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    font-size: 0.88rem;
+}
+
+th {
+    background: #1e3a5f;
+    color: #fff;
+    text-align: left;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+}
+
+td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #f8fafc; }
